@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>Test graph</title>
+		<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+		<script>
+			let context = null;
+			let graph = null;
+			let updater = null;
+			let points = 0;
+
+			function update_graph() {
+				points += 1;
+				if(points > 10) {
+					graph.data.labels.splice(0, 1);
+					graph.data.datasets.forEach((dataset) => {
+							dataset.data.splice(0, 1);
+						});
+				}
+				graph.data.labels.push(points);
+				graph.data.datasets.forEach((dataset) => {
+						dataset.data.push(Math.random());
+					});
+
+
+				graph.update();
+			}
+
+			function create_graph() {
+				context = document.getElementById('chart');
+				graph = new Chart(context, {
+					type: 'line',
+					data: {
+						labels: [points],
+						datasets: [{
+							label: 'data',
+							data: [1],
+							borderWidth: 1
+						}]
+					},
+					options: {
+						scales: {
+							y: {
+								beginAtZero: true
+							}
+						}
+					}
+				});
+				updater = setInterval(update_graph, 1000);
+			}
+		</script>
+	</head>
+	<body onload="create_graph()">
+
+		<div>
+			<canvas id="chart"></canvas>
+		</div>
+		<script>
+			// const context = document.getElementById('chart');
+		</script>
+	</body>
+</html>
